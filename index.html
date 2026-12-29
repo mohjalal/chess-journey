@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="رحلة الشطرنج">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>رحلة الشطرنج</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ff:"Baloo Bhaijaan 2","Geeza Pro",Tahoma,sans-serif;--bg:light-dark(#ffcb3d,#2a1838);--ink:light-dark(#2b1a3d,#fff1dc);--card:light-dark(#fff,#3a2449);--low:light-dark(#fff,#21122d);--line:light-dark(#2b1a3d2e,#fff1dc30);--red:#d8432f;--blue:#2467d1;--done:light-dark(#1d5bbd,#9cc4ff);--bad:light-dark(#b32c1b,#ff9d8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--low);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2","Geeza Pro",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin-inline:auto}
+#play{background:var(--bg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:34px;line-height:1.1;font-weight:800;margin:0}
+h2{font-size:28px;line-height:1.2;font-weight:800;margin:0 0 6px}
+h3{font-size:20px;font-weight:800;margin:26px 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+#score{font-weight:800;font-size:19px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+#wrap{position:relative;border:10px solid #2b1a3d;border-radius:18px;background:#2b1a3d;width:100%;max-width:560px;margin-inline:auto}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px;overflow:hidden}
+#board button{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;background:#fff0cf;cursor:pointer;font:700 13px/1 sans-serif;color:#8d2b1d}
+#board button.d{background:#e8705a;color:#fff6e4}
+#board button.last::before,#board button.sel::before,#board button.hint::before{content:"";position:absolute;inset:0;background:#ffcf2e99}
+#board button.sel::before{background:#2467d1b0}
+#board button.hint::before{background:none;box-shadow:inset 0 0 0 5px #2467d1}
+#board button.to::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#2467d1;z-index:2}
+#board button.cap::after{inset:4%;background:none;border:5px solid #2467d1}
+#board button:focus-visible{outline:4px solid #2467d1;outline-offset:-4px;z-index:3}
+#board svg{position:absolute;inset:3%;width:94%;height:94%;pointer-events:none}
+#board i{position:absolute;font-style:normal;z-index:1;pointer-events:none}
+#board .r{top:4px;left:4px}#board .f{bottom:4px;right:4px}
+#promo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:#2b1a3dcc;z-index:5;border-radius:8px;flex-wrap:wrap;align-content:center}
+#promo button{width:78px;height:92px;background:#fff0cf;color:#2b1a3d;border:0;border-radius:14px;padding:4px;font:700 15px/1.1 var(--ff);cursor:pointer}
+#promo svg{width:54px;height:54px;display:block;margin:auto}
+#where{font-weight:600;margin:0}
+#q{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:800;margin:4px 0 12px}
+#msg{min-height:3.2em;font-weight:600;font-size:18px;margin:12px 0}
+#msg.good{color:var(--done)}:root #play #msg.good{color:light-dark(#123f88,#9cc4ff)}#msg.bad{color:light-dark(#8c1d0f,#ff9d8d)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.b{min-height:48px;padding:6px 20px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 18px/1.2 var(--ff);cursor:pointer}
+.b.main{background:var(--red);border-color:var(--red);color:#fff}
+.b.opt{background:var(--card)}
+.b:focus-visible,.t:focus-visible,summary:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+#dots{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+#dots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 17px/1 var(--ff);cursor:pointer}
+#dots .s1{background:var(--card)}#dots .s2{background:var(--ink);color:var(--bg)}#dots .on{outline:4px solid var(--red);outline-offset:2px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.t{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-items:center;text-align:start;background:light-dark(#fff3cf,#3a2449);color:var(--ink);border:0;border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;min-height:72px}
+.t svg{width:44px;height:44px;grid-row:span 2}.t b{line-height:1.25}.t span{font-size:15px;line-height:1.3}
+.t.on{box-shadow:0 0 0 3px var(--red)}
+#parent{background:var(--bg)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.li label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.li input{width:24px;height:24px;accent-color:var(--blue);flex:none}
+.st{font-weight:700;font-size:15px}
+#sum{font-size:20px;font-weight:700;margin-top:18px}
+#me{align-items:center}#board[inert]{opacity:.55}
+#gate label{font-weight:600}#gate .row{margin:6px 0 10px}#name{flex:1 1 180px;min-height:52px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 22px/1.3 var(--ff);padding:4px 16px}
+#gmsg{font-weight:600;min-height:1.6em}#known{margin-top:22px}#chips .b{background:var(--card)}
+#fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:14px 0}
+#fam button{text-align:start;background:var(--card);color:var(--ink);border:0;border-radius:16px;padding:12px 16px;font:inherit;cursor:pointer}#fam b{display:block;font-size:20px}#fam .on{box-shadow:0 0 0 3px var(--red)}
+#fam i{display:block;height:10px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}#fam u{display:block;height:100%;background:var(--blue)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}#wrap{border-width:6px}}
+@media(max-width:520px){.li{grid-template-columns:minmax(0,1fr) auto}.li b{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){#wrap.win{animation:w .5s}@keyframes w{40%{transform:scale(1.03) rotate(-1deg)}70%{transform:rotate(1deg)}}}
+</style>
+</head>
+<body>
+<div dir="rtl" lang="ar">
+<section id="play" class="band"><div class="in">
+<header><h1>رحلة الشطرنج</h1><div class="row" id="me" hidden><span id="score" aria-live="polite"></span><button class="b" id="swap">غيّر اللاعب</button></div></header>
+<div class="stage">
+<div id="wrap"><div id="board"></div><div id="promo" hidden></div></div>
+<form id="gate">
+<h2>مين بده يلعب؟</h2>
+<label for="name">اكتب اسمك</label>
+<div class="row"><input id="name" maxlength="20" autocomplete="off" spellcheck="false"><button class="b main">يلا نلعب</button></div>
+<p id="gmsg" role="status"></p>
+<button type="button" class="b" id="add" hidden></button>
+<div id="known" hidden><p>أو اضغط على اسمك</p><div class="row" id="chips"></div></div>
+</form>
+<div id="side" hidden>
+<p id="where"></p>
+<div id="q"></div>
+<div id="opts" class="row"></div>
+<div id="msg" role="status"></div>
+<div class="row"><button class="b main" id="next">التالي</button><button class="b" id="hint">تلميح</button><button class="b" id="again">من الأول</button><button class="b" id="say">اسمع السؤال</button></div>
+<div id="dots"></div>
+</div></div></div></section>
+<section class="band" id="topics" hidden><div class="in"><h2>اختار موضوع</h2><p>ابدأ من الأول، أو روح على اللي بدك ياه.</p><div id="map"></div></div></section>
+<section id="parent" class="band" hidden><div class="in">
+<h2>للأهل: مين أتقن شو</h2>
+<div id="fam"></div>
+<p id="sum"></p>
+<p>"متقن" يعني كل تمارين الموضوع انحلت من أول محاولة وبدون تلميح. إذا صار غلط، إعادة التمرين بتحسّن النتيجة. وعلّم المربع لما تنعمل قدامك على رقعة حقيقية.</p>
+<div id="list"></div>
+<div class="row" style="margin-top:18px"><button class="b" id="reset">امسح التقدم</button><button class="b main" id="sure" hidden></button></div>
+<p id="save" style="margin-top:12px;font-size:15px"></p>
+</div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+{
+/*DATA*/
+const YN=['نعم','لا'],END=['كش مات','تعادل بالخنق','كش عادي'];
+const T=[
+{s:'القوانين',id:'castle',n:'التبييت',i:'k',p:[
+ {k:'move',f:'r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1',q:'بيّت الملك للجهة القصيرة',a:['O-O'],h:'حرّك الملك خانتين باتجاه القلعة القريبة.',w:'الملك صار بأمان، والقلعة صارت جاهزة تلعب.'},
+ {k:'move',f:'r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1',q:'هلأ بيّت للجهة الطويلة',a:['O-O-O'],h:'حرّك الملك خانتين باتجاه القلعة البعيدة.',w:'التبييت الطويل: الملك على c1 والقلعة على d1.'},
+ {k:'ask',f:'4k3/8/b7/8/8/8/5PPP/4K2R w K - 0 1',q:'هل بيقدر الأبيض يبيّت هلأ؟',o:YN,a:1,h:'شوف الفيل الأسود: على أي خانة بيهجم؟',w:'لا. الملك ممنوع يمر من خانة مهددة، والفيل بيهجم على f1.'},
+ {k:'ask',f:'4k3/1b6/8/8/8/8/5P1P/4K2R w K - 0 1',q:'الفيل بيهجم على القلعة. هل بيقدر الأبيض يبيّت؟',o:YN,a:0,h:'المهم الملك وطريقه، مش القلعة.',w:'نعم! مسموح نبيّت لو القلعة مهددة. الممنوع إنه الملك يكون بكش، أو يمر أو يوقف على خانة مهددة.'}]},
+{s:'القوانين',id:'passant',n:'الأخذ بالمرور',i:'p',p:[
+ {k:'move',f:'4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',q:'الأسود هلأ نقل بيدقه خطوتين من d7 لـ d5. خذه بالمرور!',a:['exd6'],h:'امشِ بالورب على الخانة اللي ورا البيدق الأسود.',w:'ممتاز! الأخذ بالمرور لازم يكون فوراً، بالنقلة اللي بعدها بس.'},
+ {k:'ask',f:'4k3/8/8/3pP3/8/8/8/4K3 w - - 0 1',q:'هالمرة البيدق الأسود مشى خطوة وحدة من d6 لـ d5. بتقدر تاخذه بالمرور؟',o:YN,a:1,h:'كم خطوة لازم يمشي بيدق الخصم؟',w:'لا. بصير بس لما البيدق يمشي خطوتين مرة وحدة.'}]},
+{s:'القوانين',id:'promote',n:'الترقية',i:'q',p:[
+ {k:'move',f:'8/P6k/8/8/8/8/8/K7 w - - 0 1',q:'رقّي البيدق لأقوى قطعة',a:['a8=Q'],h:'وصّل البيدق لآخر صف واختار الوزير.',w:'البيدق الصغير صار وزير!'},
+ {k:'move',f:'8/2q1P1k1/8/8/8/8/PP6/1K6 w - - 0 1',q:'رقّي البيدق لقطعة بتكسب الوزير الأسود',a:['e8=N'],l:['Kf7','Nxc7'],q2:'الملك هرب. خذ الوزير!',h:'أي قطعة بتقفز وبتهجم على الملك والوزير مع بعض؟',w:'أحياناً الحصان أحسن من الوزير!'}]},
+{s:'القوانين',id:'ends',n:'مات أو تعادل؟',i:'k',p:[
+ {k:'ask',f:'7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',q:'الدور على الأسود. شو هاد؟',o:END,a:1,h:'هل في كش على الملك الأسود؟',w:'ما في كش، والملك ما عنده ولا نقلة: تعادل بالخنق.'},
+ {k:'ask',f:'7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',q:'وهاي؟ الدور على الأسود',o:END,a:0,h:'في كش. هل بيقدر الملك يهرب أو ياخذ الوزير؟',w:'كش مات! الوزير محمي بالملك الأبيض.'},
+ {k:'ask',f:'4k3/8/8/8/8/8/4R3/4K3 b - - 0 1',q:'وهاي؟ الدور على الأسود',o:END,a:2,h:'هل في خانة آمنة للملك؟',w:'كش عادي. الملك بيقدر يمشي لليمين أو للشمال.'},
+ {k:'mate',n:1,f:'7k/8/6K1/8/8/8/8/5Q2 w - - 0 1',q:'اعمل كش مات بنقلة. انتبه من التعادل!',h:'الوزير لازم يعطي كش من آخر صف.',w:'فزت بدون ما تخنقه!'}]},
+{s:'الأمان',id:'value',n:'قيمة القطع',i:'r',p:[
+ {k:'move',f:'4k3/8/2r5/5b2/3N4/8/8/4K3 w - - 0 1',q:'الحصان بيقدر ياخذ قطعتين. خذ الأغلى',a:['Nxc6'],h:'القلعة بـ ٥ والفيل بـ ٣.',w:'القلعة بـ ٥ نقاط، والفيل بـ ٣.'},
+ {k:'move',f:'4k3/3r4/8/7n/8/8/8/3QK3 w - - 0 1',q:'خذ القطعة اللي ببلاش',a:['Qxh5'],h:'مين بيحمي القلعة؟ ومين بيحمي الحصان؟',w:'القلعة كانت محمية بالملك، بس الحصان كان لحاله.'}]},
+{s:'الأمان',id:'loose',n:'القطع غير المحمية',i:'n',p:[
+ {k:'tap',f:'4k3/pp3ppp/2p5/3n4/6b1/8/PPP2PPP/4K3 w - - 0 1',q:'المس القطعة السوداء اللي ما حدا بيحميها (مش بيدق)',a:'g4',h:'الحصان محمي ببيدق. طيب والفيل؟',w:'الفيل لحاله! القطعة غير المحمية هدف.'},
+ {k:'tap',f:'4k3/ppp3pp/1b6/8/2B1N3/3P4/PPP3PP/4K1R1 w - - 0 1',q:'وين قطعتك اللي بخطر؟ المسها',a:'g1',h:'امشِ مع خط الفيل الأسود لآخره.',w:'صح، الفيل بيهجم على القلعة وما حدا بيحميها. دايماً اسأل: شو بده خصمي؟'},
+ {k:'move',f:'r1bqkb1r/pppp1ppp/2n5/4p3/4P1n1/3P4/PPP2PPP/RNBQKBNR w KQkq - 0 1',q:'الخصم نسي قطعة ببلاش. خذها',a:['Qxg4'],h:'طلّع على الحصان الأسود اللي قدّام.',w:'حصان ببلاش!'}]},
+{s:'الأمان',id:'trade',n:'حساب التبديل',i:'b',p:[
+ {k:'ask',f:'4k3/8/3p4/4n3/8/8/8/4RK2 w - - 0 1',q:'القلعة بتاخذ الحصان، والبيدق بياخذ القلعة. هل إنت ربحان؟',o:YN,a:1,h:'بتاخذ ٣ وبتدفع ٥.',w:'لا. أخذت ٣ ودفعت ٥.'},
+ {k:'ask',f:'4k3/3p4/2r5/8/4B3/8/8/4K3 w - - 0 1',q:'الفيل بياخذ القلعة، والبيدق بياخذ الفيل. هل إنت ربحان؟',o:YN,a:0,h:'بتاخذ ٥ وبتدفع ٣.',w:'نعم! أخذت ٥ ودفعت ٣.'},
+ {k:'ask',f:'4k3/8/5n2/3p4/8/2N5/8/3RK3 w - - 0 1',q:'حصانك وقلعتك بيهجموا على البيدق، وحصان واحد بيحميه. بناخذه؟',o:YN,a:0,h:'عدّ: كم واحد بيهجم وكم واحد بيحمي؟',w:'نعم! اتنين بيهجموا وواحد بيحمي. بتاخذ بيدق وحصان وبتدفع حصان.'}]},
+{s:'التكتيك',id:'mate1',n:'مات بنقلة',i:'q',p:[
+ {k:'mate',n:1,f:'6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1',q:'كش مات بنقلة',h:'ملكك بيسكّر الطريق. انزل على آخر صف.',w:'الملك والوزير فريق!'},
+ {k:'mate',n:1,f:'6k1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1',q:'كش مات بنقلة',h:'البيدق على f6 بيحمي خانة جنب الملك.',w:'وزير محمي قدام الملك: مات!'},
+ {k:'mate',n:1,f:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',q:'كش مات بنقلة',h:'الملك محبوس بقطعه. مين بيقفز؟',w:'هاد اسمه المات المخنوق.'},
+ {k:'mate',n:1,f:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1',q:'كش مات بنقلة',h:'أضعف خانة عند الأسود هي f7.',w:'هاي خطة نابليون. رح نتعلم كيف نصدها!'}]},
+{s:'التكتيك',id:'mate2',n:'مات بنقلتين',i:'r',p:[
+ {k:'mate',n:2,f:'7k/8/8/8/8/8/R7/1R4K1 w - - 0 1',q:'كش مات بنقلتين',h:'قلعة بتسكّر صف، والثانية بتعطي كش.',w:'مات السلم بقلعتين!'},
+ {k:'mate',n:2,f:'r5k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1',q:'كش مات بنقلتين',h:'ضحّي! أعطِ كش بالوزير على d8، والقلعة وراه.',w:'تضحية بالوزير وبعدها مات. رائع!'},
+ {k:'mate',n:2,f:'5r1k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1',q:'كش مات بنقلتين. فكّر بتضحية!',h:'أعطِ كش بالوزير على g8. القلعة مجبورة تاخذ.',w:'مات مخنوق بعد تضحية بالوزير!'},
+ {k:'mate',n:2,f:'6k1/5ppp/4r3/8/8/8/5PPP/1R4K1 w - - 0 1',q:'كش مات بنقلتين. الخصم رح يحاول يسد!',h:'أعطِ كش على آخر صف. وإذا سد بقلعته، خذها.',w:'القلعة سدّت الطريق، بس ما حدا كان بيحميها.'},
+ {k:'mate',n:2,f:'6k1/8/8/8/8/8/1Q6/R5K1 w - - 0 1',q:'كش مات بنقلتين: وزير وقلعة',h:'واحد بيسكّر الصف السابع، والثاني بيعطي كش على الثامن.',w:'مات السلم بيزبط مع وزير وقلعة كمان!'},
+ {k:'mate',n:2,f:'7k/5P2/5K2/8/8/8/8/8 w - - 0 1',q:'بيدق صغير وكش مات بنقلتين!',h:'رقّي البيدق لوزير. بعدين حط الوزير قدام الملك، محمي بملكك.',w:'البيدق صار وزير وعمل مات!'},
+ {k:'mate',n:2,f:'k7/8/2K5/8/8/8/8/1R6 w - - 0 1',q:'كش مات بنقلتين بقلعة وحدة',h:'قرّب ملكك أول، وخلّي للملك الأسود نقلة وحدة بس.',w:'مرات أقوى نقلة هي نقلة هادية بدون كش!'},
+ {k:'mate',n:2,f:'k7/8/2K5/8/8/8/8/7Q w - - 0 1',q:'ملكك واقف قدام الوزير. كش مات بنقلتين!',h:'حرّك ملكك من الخط، وبيصير كش مكشوف من الوزير.',w:'رائع! وإذا حرّكت الملك من قدام الوزير، هاد اسمه كش مكشوف.'},
+ {k:'mate',n:2,f:'5r1k/4Nppp/8/7Q/8/R7/8/6K1 w - - 0 1',q:'تحدي الأبطال: ضحّي واعمل كش مات بنقلتين',h:'خذ البيدق على h7 بالوزير! بعدها القلعة بتيجي على نفس العمود.',w:'هاد اسمه مات أناستازيا، من أجمل الماتات!'}]},
+{s:'التكتيك',id:'fork',n:'الشوكة',i:'n',p:[
+ {k:'move',f:'r3k3/pp3ppp/8/3N4/8/8/PP3PPP/4K3 w - - 0 1',q:'اهجم على الملك والقلعة مع بعض بالحصان',a:['Nc7'],l:['Kd7','Nxa8'],q2:'هلأ خذ القلعة!',h:'وين بيوقف الحصان عشان يعطي كش ويشوف a8؟',w:'شوكة! هجمت على قطعتين بنقلة وحدة.'},
+ {k:'move',f:'4k3/pp3pp1/8/2n1n3/8/8/PP1P2PP/6K1 w - - 0 1',q:'شوكة ببيدق: اهجم على الحصانين',a:['d4'],l:['Ne6','dxe5'],q2:'واحد هرب. خذ الثاني!',h:'البيدق بيقدر يمشي خطوتين.',w:'حتى البيدق بيعمل شوكة!'},
+ {k:'move',f:'4k3/pp3pp1/8/8/7n/8/PP3PPP/3Q2K1 w - - 0 1',q:'شوكة بالوزير: كش وهجوم على الحصان',a:['Qa4'],l:['Kf8','Qxh4'],q2:'خذ الحصان!',h:'جرّب الطرف الثاني من الرقعة، نفس صف الحصان.',w:'الوزير شاف الجهتين!'},
+ {k:'move',f:'r4rk1/ppp2ppp/3b1n2/8/3PP3/8/PPP2PPP/R4RK1 w - - 0 1',q:'شوكة ببيدق: اهجم على الفيل والحصان',a:['e5'],l:['Be7','exf6'],q2:'الفيل هرب. خذ الحصان!',h:'بيدق بالوسط بيمشي خطوة وحدة.',w:'بيدق بنقطة وحدة خوّف قطعتين!'},
+ {k:'move',f:'2q3k1/pp3ppp/8/5N2/8/8/PP3PPP/6K1 w - - 0 1',q:'شوكة ملكية: اهجم على الملك والوزير بالحصان',a:['Ne7'],l:['Kf8','Nxc8'],q2:'الملك هرب. خذ الوزير!',h:'دوّر على خانة بيشوف منها الحصان g8 و c8 مع بعض.',w:'الشوكة الملكية أحلى شوكة!'},
+ {k:'move',f:'r3r1k1/pp3ppp/8/3N4/8/8/PP3PPP/5K2 w - - 0 1',q:'اهجم على القلعتين بالحصان',a:['Nc7'],l:['Rac8','Nxe8'],q2:'وحدة هربت. خذ الثانية!',h:'من أي خانة بيشوف الحصان a8 و e8؟',w:'القلعتين كانوا بنفس الشوكة!'},
+ {k:'move',f:'6k1/5pp1/7p/r7/8/8/5PPP/3Q2K1 w - - 0 1',q:'شوكة بالوزير: كش وهجوم على القلعة',a:['Qd8'],l:['Kh7','Qxa5'],q2:'خذ القلعة!',h:'أعطِ كش من آخر صف، وشوف الخط المايل لعند القلعة.',w:'الوزير بيعمل شوكة بخط مستقيم وخط مايل!'},
+ {k:'move',f:'6k1/pp3ppp/8/1n4b1/8/8/PP3PPP/3R2K1 w - - 0 1',q:'شوكة بالقلعة: اهجم على الحصان والفيل',a:['Rd5'],l:['Nc7','Rxg5'],q2:'الحصان هرب. خذ الفيل!',h:'وقّف القلعة بين القطعتين على نفس الصف.',w:'القلعة كمان بتعمل شوكة!'},
+ {k:'move',f:'k6r/ppp5/8/8/8/4B2P/1n3PP1/6K1 w - - 0 1',q:'شوكة بالفيل: اهجم على الحصان والقلعة',a:['Bd4'],l:['Nd3','Bxh8'],q2:'خذ القلعة!',h:'b2 و h8 على نفس الخط المايل. وقّف الفيل عليه.',w:'هيك كل القطع بتعمل شوكة!'}]},
+{s:'التكتيك',id:'pin',n:'التسمير',i:'b',p:[
+ {k:'tap',f:'4k3/4n3/8/1b6/8/8/8/4R1K1 w - - 0 1',q:'أي قطعة سوداء ممنوع تتحرك؟ المسها',a:'e7',h:'إذا تحركت، بصير الملك بكش.',w:'الحصان مسمّر: وراه الملك.'},
+ {k:'move',f:'4k3/pp1r1ppp/8/8/8/3B4/PPP2PPP/6K1 w - - 0 1',q:'سمّر القلعة قدام الملك',a:['Bb5'],l:['Ke7','Bxd7'],q2:'خذ القلعة!',h:'حط الفيل على نفس الخط مع القلعة والملك.',w:'القلعة ما قدرت تهرب!'},
+ {k:'move',f:'r3k3/ppp2ppp/2n5/1B6/3P4/8/PPP2PPP/4K3 w - - 0 1',q:'الحصان مسمّر. اهجم عليه ببيدق',a:['d5'],h:'البيدق على d4 بيمشي خطوة.',w:'القطعة المسمّرة ما بتهرب، فبنهجم عليها مرة ثانية.'}]},
+{s:'التكتيك',id:'skewer',n:'السيخ',i:'r',p:[
+ {k:'move',f:'4q3/pp4pp/8/4k3/8/8/PP3PPP/R5K1 w - - 0 1',q:'أعطِ كش بالقلعة. مين واقف ورا الملك؟',a:['Re1'],l:['Kf6','Rxe8'],q2:'الملك هرب. خذ الوزير!',h:'الملك والوزير على نفس العمود.',w:'سيخ! الغالي قدام، ولما يهرب بناخذ اللي وراه.'},
+ {k:'move',f:'6r1/pp4pp/8/3k4/8/8/PP3PPP/3B2K1 w - - 0 1',q:'سيخ بالفيل: كش واكسب القلعة',a:['Bb3'],l:['Kd6','Bxg8'],q2:'خذ القلعة!',h:'وصّل خط: فيل، ملك، قلعة.',w:'ممتاز! والفيل على b3 كان محمي بالبيدق.'}]},
+{s:'التكتيك',id:'discover',n:'الهجوم المكشوف',i:'n',p:[
+ {k:'move',f:'3q2k1/pp3ppp/8/8/8/3B4/PP3PPP/3R2K1 w - - 0 1',q:'قلعتك مخبّاية ورا الفيل. حرّك الفيل بكش!',a:['Bxh7'],l:['Kxh7','Rxd8'],q2:'هلأ الطريق مفتوح. خذ الوزير!',h:'الفيل بيقدر ياخذ بيدق جنب الملك.',w:'ضحيت بفيل وكسبت وزير!'},
+ {k:'move',f:'7k/pp2q1pp/8/4N3/8/8/PP3PPP/4R1K1 w - - 0 1',q:'حرّك الحصان بكش واكشف القلعة',a:['Ng6'],l:['hxg6','Rxe7'],q2:'خذ الوزير!',h:'في خانتين بتعطي كش: وحدة الوزير بياخذك فيها. اختار الثانية.',w:'هجوم مكشوف رائع!'}]},
+{s:'التكتيك',id:'back',n:'مات الصف الأخير',i:'r',p:[
+ {k:'mate',n:1,f:'6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1',q:'الملك محبوس ورا بيادقه. كش مات!',h:'روح لآخر صف.',w:'مات الصف الأخير!'},
+ {k:'move',f:'r5k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1',q:'احمِ حالك: افتح شباك لملكك ببيدق',a:['h3','g3','h4','g4','f3','f4'],h:'حرّك بيدق من اللي قدام الملك.',w:'صار للملك مهرب. الأغلب بيلعبوا h3.'}]},
+{s:'التكتيك',id:'napoleon',n:'صد خطة نابليون',i:'p',p:[
+ {k:'move',flip:1,f:'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3',q:'إنت الأسود. الأبيض بده يعمل مات على f7. صدّه!',a:['g6','Qe7','Qf6','Nh6'],h:'سكّر طريق الوزير ببيدق، أو احمِ f7 مرة ثانية.',w:'صديته! أحسن نقلة هي g6 لأنها كمان بتطرد الوزير.'},
+ {k:'move',flip:1,f:'r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4',q:'الوزير رجع يهدد f7! صدّه كمان مرة',a:['Nf6','Qf6','Qe7','Nh6','f6','f5'],h:'طوّر حصان وسكّر عمود f.',w:'تمام! أحسن نقلة هي Nf6 لأنها بتصد وبتطوّر الحصان.'}]},
+{s:'الافتتاح',id:'opening',n:'مبادئ الافتتاح',i:'p',p:[
+ {k:'move',f:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',q:'ابدأ: حط بيدق بالوسط، خطوتين',a:['e4','d4'],h:'بيدق الملك أو بيدق الوزير.',w:'اللي بيسيطر على الوسط بيسيطر على اللعب.'},
+ {k:'move',f:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',q:'طوّر حصان يهجم على بيدق e5',a:['Nf3'],h:'الحصان الأقرب للملك، باتجاه الوسط.',w:'طوّرت وهجمت بنفس الوقت!'},
+ {k:'move',f:'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4',q:'الحصان والفيل طلعوا. خبّي ملكك',a:['O-O'],h:'التبييت!',w:'بيّت بدري عشان ملكك يكون بأمان.'},
+ {k:'move',f:'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3',q:'الأسود طلّع وزيره بدري. اهجم عليه بحصان',a:['Nc3'],h:'أي حصان بيوصل لخانة بتشوف d5؟',w:'الوزير لازم يهرب، وإنت طوّرت قطعة ببلاش. لهيك ما بنطلّع الوزير بدري.'}]},
+{s:'النهايات',id:'rooks2',n:'مات بقلعتين',i:'r',p:[
+ {k:'play',g:'mate',f:'8/8/8/4k3/8/8/8/R2K3R w - - 0 1',q:'العب ضد الكمبيوتر: كش مات بقلعتين',h:'قلعة بتسكّر صف والثانية بتعطي كش على الصف اللي بعده. إذا قرّب الملك، ابعد القلعة للطرف الثاني.',w:'مات السلم!'}]},
+{s:'النهايات',id:'queenk',n:'مات بالوزير والملك',i:'q',p:[
+ {k:'play',g:'mate',f:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',q:'العب ضد الكمبيوتر: كش مات بالوزير',h:'صغّر المربع بالوزير، ووصّل الملك للطرف، وبعدين قرّب ملكك. اترك له خانة عشان ما يصير تعادل.',w:'هاي نهاية رح تلعبها كثير!'}]},
+{s:'النهايات',id:'rookk',n:'مات بالقلعة والملك',i:'r',p:[
+ {k:'play',g:'mate',f:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',q:'تحدي كبير: كش مات بقلعة وحدة',h:'القلعة بتحبس الملك بصندوق، وملكك بيقرّب. لما الملكين يصيروا وجه لوجه، أعطِ كش.',w:'هاي صعبة حتى على الكبار. بطل!'}]},
+{s:'النهايات',id:'pawnk',n:'الملك والبيدق',i:'p',p:[
+ {k:'ask',f:'8/8/8/P4k2/8/8/8/7K w - - 0 1',q:'الدور عليك. هل الملك الأسود بيلحق البيدق؟',o:YN,a:1,h:'عدّ: البيدق بده ٣ نقلات. والملك؟',w:'لا، ما بيلحقه. البيدق بيوصل قبله.'},
+ {k:'ask',f:'4k3/4P3/4K3/8/8/8/8/8 b - - 0 1',q:'الدور على الأسود. شو النتيجة؟',o:END,a:1,h:'هل في كش؟ هل في نقلة؟',w:'تعادل بالخنق. لهيك الملك لازم يمشي قدام البيدق، مش وراه.'},
+ {k:'play',g:'promo',f:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',q:'العب ضد الكمبيوتر: وصّل البيدق وخليه وزير',h:'حرّك الملك أول، لليمين أو للشمال، وافتح الطريق للبيدق.',w:'الملك فتح الطريق والبيدق صار وزير!'}]}
+];
+/*END*/
+const $=i=>document.getElementById(i),num=n=>n.toLocaleString('ar-EG');
+const bd=s=>s.replace(/[&<>]/g,'').replace(/[A-Za-z][A-Za-z0-9=+#-]*/g,m=>`<bdi dir="ltr">${m}</bdi>`);
+const NAME={p:'بيدق',n:'حصان',b:'فيل',r:'قلعة',q:'وزير',k:'ملك'};
+const BASE='<path d="M22 91h56q3-13-9-17H31q-12 4-9 17z"/>';
+const SH={p:'<path d="M36 74q9-13 7-28h14q-2 15 7 28z"/><circle cx="50" cy="34" r="16"/>',
+r:'<path d="M31 74l5-36h28l5 36z"/><path d="M27 40V15h12v8h5v-8h12v8h5v-8h12v25z"/>',
+b:'<path d="M35 74q7-8 7-18h16q0 10 7 18z"/><path d="M50 17q23 21 14 41H36Q27 38 50 17z"/><circle cx="50" cy="13" r="6"/><path class="x" d="M53 31l8 12"/>',
+q:'<path d="M30 74L17 30l18 15 15-27 15 27 18-15-13 44z"/><circle cx="17" cy="26" r="6"/><circle cx="50" cy="14" r="6"/><circle cx="83" cy="26" r="6"/>',
+k:'<path class="x" d="M50 48V11M39 21h22"/><path d="M31 74Q11 52 28 41q13-7 22 8 9-15 22-8 17 11-3 33z"/>',
+n:'<path d="M29 74q-1-17 16-28-10 1-17 8-9 2-11-7 7-15 21-23l1-14 12 10q28 6 25 54z"/><circle class="e" cx="44" cy="34" r="3.5"/>'};
+const svg=(t,c)=>{const w=c==='w',f=w?'#fffdf6':'#3d2658',s=w?'#2b1a3d':'#160a22';return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="${f}" stroke="${s}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">${(BASE+SH[t]).replace(/class="x"/g,`fill="none" ${w||t==='k'?'stroke-width="7"':'stroke="#fff0cf"'}`).replace('class="e"',`fill="${w?s:'#fff0cf'}" stroke="none"`)}</svg>`};
+const ALL=T.flatMap(t=>t.p.map((p,i)=>Object.assign(p,{t,id:t.id+i})));
+
+// التقدم: r رقم المسح، s نتيجة كل تمرين (1 انحل، 2 من أول محاولة)، p علامة الأهل مع وقتها
+const blank=()=>({r:0,s:{},p:{}});
+let kids={},who=null,st=blank(),db=null,ready=false;
+const merge=(a,b)=>{if(!b||typeof b!=='object')return a;const r=+b.r||0;if(r>a.r)a={r,s:{},p:{}};if(r<a.r)return a;
+ for(const p of ALL){const v=+(b.s||{})[p.id]||0;if(v>(a.s[p.id]||0))a.s[p.id]=v}
+ for(const t of T){const v=+(b.p||{})[t.id]||0;if(Math.abs(v)>Math.abs(a.p[t.id]||0))a.p[t.id]=v}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// نفس الاسم لو انكتب بهمزة أو تشكيل مختلف
+const norm=n=>n.trim().toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ');
+const key=n=>'k'+[...norm(n)].map(c=>c.codePointAt(0).toString(16)).join('-');
+const absorb=(id,d)=>{if(!/^k[0-9a-f-]+$/.test(id)||!d||typeof d.n!=='string')return;const m=merge(kids[id]||blank(),d);m.n=(kids[id]?.n||d.n).slice(0,20);kids[id]=m;if(id===who)st=m};
+try{for(const [id,d] of Object.entries(JSON.parse(localStorage.getItem('chess-kids'))||{}))absorb(id,d)}catch{}
+const keep=()=>{try{localStorage.setItem('chess-kids',JSON.stringify(kids))}catch{}};
+const busy=new Set(),dirty=new Set();
+const push=async id=>{if(!db||!ready)return;if(busy.has(id)){dirty.add(id);return}busy.add(id);
+ try{await db.doc('progress/'+id).set(JSON.parse(JSON.stringify(kids[id])));$('save').textContent='التقدم محفوظ، وبتلاقوه من أي جهاز بتفتحوا منه الصفحة.'}
+ catch{$('save').textContent='التقدم محفوظ على هالجهاز بس.'}
+ busy.delete(id);if(dirty.delete(id))push(id)};
+const save=()=>{keep();push(who);status()};
+const level=(t,x=st)=>{const v=t.p.map(p=>x.s[p.id]||0);return v.every(x=>x===2)?3:v.every(x=>x)?2:v.some(x=>x)?1:0};
+const LV=['لسا','بالنص','بده تكرار','متقن'];
+
+let P,G,sel,step,clean,over,lock,last,hintSq,timer,tries=0;
+const say=(m,c='')=>{$('msg').innerHTML=bd(m);$('msg').className=c};
+const load=p=>{clearTimeout(timer);P=p;G=new Chess(p.f);sel=null;step=0;clean=true;over=lock=false;last=[];hintSq=null;tries=0;$('promo').hidden=true;$('wrap').classList.remove('win');
+ $('where').textContent=p.t.s+': '+p.t.n;$('q').innerHTML=bd(p.q);say(p.k==='ask'||p.k==='tap'?'':p.flip?'إنت بتلعب بالأسود.':'إنت بتلعب بالأبيض.');
+ $('opts').innerHTML=p.k==='ask'?p.o.map((o,i)=>`<button class="b opt" data-o="${i}">${o}</button>`).join(''):'';$('next').textContent='التالي';
+ build();status()};
+const build=()=>{const fs='abcdefgh'.split(''),rs=[8,7,6,5,4,3,2,1];if(P.flip){fs.reverse();rs.reverse()}
+ $('board').innerHTML=rs.map((r,y)=>fs.map((f,x)=>`<button data-s="${f+r}" class="${('abcdefgh'.indexOf(f)+r)%2?'d':''}">${x?'':`<i class="r">${r}</i>`}${y<7?'':`<i class="f">${f}</i>`}<span></span></button>`).join('')).join('');draw()};
+const mv=()=>P.k==='ask'||P.k==='tap'||over||lock?[]:G.moves({verbose:true});
+const draw=()=>{const to=sel?mv().filter(m=>m.from===sel).map(m=>m.to):[];
+ for(const b of $('board').children){const s=b.dataset.s,p=G.get(s),k=p?p.color+p.type:'';
+  if(b.dataset.p!==k){b.dataset.p=k;b.querySelector('span').innerHTML=p?svg(p.type,p.color):''}
+  b.setAttribute('aria-label',s+(p?' '+NAME[p.type]+(p.color==='w'?' أبيض':' أسود'):''));
+  b.classList.toggle('sel',s===sel);b.classList.toggle('last',last.includes(s));b.classList.toggle('hint',s===hintSq);
+  b.classList.toggle('to',to.includes(s));b.classList.toggle('cap',to.includes(s)&&!!p)}};
+const win=()=>{over=true;sel=null;const v=clean?2:1;if(v>(st.s[P.id]||0))st.s[P.id]=v;say((clean?'أحسنت! ':'صح! ')+P.w,'good');$('wrap').classList.add('win');draw();save()};
+const miss=m=>{clean=false;say(m,'bad')};
+const plain=s=>s.replace(/[+#]/g,'');
+const mates=g=>g.moves().find(m=>{g.move(m);const r=g.in_checkmate();g.undo();return r});
+const back=m=>{lock=true;miss(m);draw();timer=setTimeout(()=>{G.undo();lock=false;last=[];draw()},1100)};
+const reply=(m,then)=>{lock=true;draw();timer=setTimeout(()=>{const r=G.move(m);last=[r.from,r.to];lock=false;then&&then();draw()},650)};
+// دفاع الكمبيوتر بالنهايات: ياخذ إذا قدر، وإلا يضل بالوسط أو قدام البيدق
+const defend=()=>{const ms=G.moves({verbose:true});let best,bv=-1e9;const xy=s=>[s.charCodeAt(0)-96,+s[1]];
+ let pawn,wk;for(const s of G.SQUARES){const p=G.get(s);if(p&&p.color==='w'){if(p.type==='p')pawn=xy(s);if(p.type==='k')wk=xy(s)}}
+ for(const m of ms){const [x,y]=xy(m.to);let v=Math.random()*.1+(m.captured?1000:0);
+  if(pawn){v-=5*Math.max(Math.abs(x-pawn[0]),Math.abs(y-Math.min(8,pawn[1]+2)));if(x===wk[0]&&y-wk[1]===2)v+=20}
+  else v-=3*(Math.abs(x-4.5)+Math.abs(y-4.5))+.5*(Math.abs(x-wk[0])+Math.abs(y-wk[1]));
+  if(v>bv){bv=v;best=m}}return best.san};
+const go=(from,to,promotion)=>{const c=mv().filter(m=>m.from===from&&m.to===to);if(!c.length)return false;
+ if(c[0].promotion&&!promotion){$('promo').innerHTML=['q','r','b','n'].map(t=>`<button data-pr="${t}">${svg(t,G.turn())}${NAME[t]}</button>`).join('');$('promo').hidden=false;$('promo').onclick=e=>{const b=e.target.closest('[data-pr]');$('promo').hidden=true;if(b)go(from,to,b.dataset.pr)};return true}
+ const m=G.move({from,to,promotion});sel=null;hintSq=null;last=[from,to];tries++;
+ if(P.k==='mate'){const left=P.n-step;
+  if(G.in_checkmate())win();
+  else if(G.in_stalemate())back('انتبه! هيك تعادل بالخنق. جرّب نقلة ثانية.');
+  else if(left<=1)back(G.in_check()?'كش، بس الملك بيقدر ينجو. جرّب ثاني.':'مش مات. جرّب ثاني.');
+  else{const rs=G.moves(),ok=rs.every(r=>{G.move(r);const y=mates(G);G.undo();return y});
+   if(!ok)back('الملك بيقدر ينجو. دوّر على نقلة أقوى.');else{step++;say('ممتاز! كمّل.','good');reply(rs[0])}}
+ }else if(P.k==='move'){const want=step?[P.l[1]]:P.a;
+  if(!want.includes(plain(m.san))){const x=!step&&mates(G);back(P.flip&&x?'هيك الأبيض بيعمل كش مات! جرّب ثاني.':'مش هاي. فكّر كمان مرة.')}
+  else if(P.l&&!step){step=1;say('ممتاز!','good');reply(P.l[0],()=>say(P.q2))}
+  else win();
+ }else{
+  if(G.in_checkmate())win();
+  else if(G.in_stalemate()){over=true;miss('تعادل بالخنق! لازم تترك له نقلة. اضغط "من الأول".')}
+  else reply(defend(),()=>{const pcs=G.fen().split(' ')[0];
+   if(P.g==='promo'&&/[QR]/.test(pcs))win();
+   else if(!/[QRP]/.test(pcs)){over=true;miss('راحت القطعة! اضغط "من الأول" وانتبه وين الملك.')}
+   else if(G.in_draw()||G.in_threefold_repetition()||tries>=60){over=true;miss('تعادل. اضغط "من الأول" وجرّب خطة ثانية.')}
+   else say('نقلة رقم '+num(tries+1)+'. دورك!')});
+ }draw();return true};
+const tap=s=>{if(over||lock)return;if(P.k==='ask')return say('اختار جواب من الأزرار.');
+ if(P.k==='tap'){hintSq=null;last=[s];if(s===P.a)win();else{miss('مش هاي. جرّب ثاني.');draw()}return}
+ if(sel&&sel!==s&&go(sel,s))return;const p=G.get(s);
+ sel=p&&p.color===G.turn()&&s!==sel?s:null;draw()};
+let drag=null;
+$('board').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)tap(b.dataset.s)});
+$('board').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-s]');const p=b&&G.get(b.dataset.s);if(p&&p.color===G.turn()&&mv().length)drag={s:b.dataset.s,x:e.clientX,y:e.clientY,el:b,on:false}});
+addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(!drag.on&&Math.hypot(x,y)<8)return;if(!drag.on){drag.on=true;sel=drag.s;draw();drag.el.style.zIndex=4}const g=drag.el.querySelector('svg');if(g)g.style.transform=`translate(${x}px,${y}px)`});
+const drop=e=>{if(!drag)return;const d=drag;drag=null;const g=d.el.querySelector('svg');if(g)g.style.transform='';d.el.style.zIndex='';if(!d.on||e.type!=='pointerup')return;
+ const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-s]');if(b&&b.dataset.s!==d.s){go(d.s,b.dataset.s)||(sel=null,draw())}else{sel=null;draw()}};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||over)return;if(+b.dataset.o===P.a){b.classList.add('main');b.classList.remove('opt');win()}else miss('مش هاد الجواب. طلّع على الرقعة كمان مرة.')};
+$('hint').onclick=()=>{if(over||lock)return;if(P.k!=='play')clean=false;say(step&&P.q2||P.h);
+ if(P.k==='move'){const w=step?[P.l[1]]:P.a,m=G.moves({verbose:true}).find(m=>w.includes(plain(m.san)));hintSq=m&&m.from}
+ draw()};
+$('again').onclick=()=>load(P);
+$('next').onclick=()=>{const i=ALL.indexOf(P),o=[...ALL.slice(i+1),...ALL.slice(0,i)];load(o.find(p=>!st.s[p.id])||o.find(p=>st.s[p.id]<2)||o[0])};
+$('say').onclick=()=>{try{const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(!v&&speechSynthesis.getVoices().length)return say('ما في صوت عربي على هالجهاز.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('q').textContent+'. '+$('msg').textContent);u.lang='ar';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch{say('الصوت مش شغال على هالجهاز.')}};
+$('dots').onclick=e=>{const b=e.target.closest('[data-i]');if(b)load(P.t.p[b.dataset.i])};
+$('map').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=T.find(t=>t.id===b.dataset.t);load(t.p.find(p=>(st.s[p.id]||0)<2)||t.p[0]);$('play').scrollIntoView({block:'start'})};
+$('list').onchange=e=>{const c=e.target;st.p[c.dataset.c]=Date.now()*(c.checked?1:-1);save()};
+$('reset').onclick=()=>{$('sure').textContent='أكيد، امسح نتائج '+st.n;$('sure').hidden=!$('sure').hidden};
+$('sure').onclick=()=>{st=kids[who]={r:st.r+1,s:{},p:{},n:st.n};$('sure').hidden=true;save();load(ALL[0])};
+const enter=id=>{who=id;st=kids[id];try{sessionStorage.setItem('chess-who',id)}catch{}
+ $('gate').hidden=true;$('side').hidden=$('me').hidden=$('topics').hidden=$('parent').hidden=false;$('board').inert=false;$('sure').hidden=true;
+ load(ALL.find(p=>!st.s[p.id])||ALL[0])};
+const leave=()=>{who=null;st=blank();try{sessionStorage.removeItem('chess-who')}catch{}
+ $('gate').hidden=false;$('side').hidden=$('me').hidden=$('topics').hidden=$('parent').hidden=true;$('board').inert=true;$('name').value='';$('gmsg').textContent='';$('add').hidden=true;load(ALL[0]);$('name').focus({preventScroll:true})};
+$('swap').onclick=leave;
+$('gate').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim().replace(/\s+/g,' ');$('add').hidden=true;
+ if(!norm(n))return $('gmsg').textContent='اكتب اسمك أول.';
+ if(kids[key(n)])return enter(key(n));
+ $('gmsg').textContent=`ما لقيت اسم "${n}". تأكد من الكتابة، أو ضيفه إذا هاي أول مرة.`;$('add').textContent='لاعب جديد: '+n;$('add').hidden=false;
+ $('add').onclick=()=>{const id=key(n);if(!kids[id])kids[id]={...blank(),n};keep();push(id);enter(id)}};
+$('name').oninput=()=>{$('gmsg').textContent='';$('add').hidden=true};
+$('chips').onclick=$('fam').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&b.dataset.k!==who)enter(b.dataset.k)};
+const secs=[...new Set(T.map(t=>t.s))];
+$('map').innerHTML=secs.map(s=>`<h3>${s}</h3><div class="topics">${T.filter(t=>t.s===s).map(t=>`<button class="t" data-t="${t.id}">${svg(t.i,'w')}<b>${t.n}</b><span></span></button>`).join('')}</div>`).join('');
+$('list').innerHTML=T.map(t=>`<div class="li"><b>${t.n}</b><span class="st"></span><label><input type="checkbox" id="c-${t.id}" data-c="${t.id}">انعملت قدامي</label></div>`).join('');
+function status(){const ks=Object.entries(kids);$('known').hidden=!ks.length;$('chips').innerHTML=ks.map(([id,k])=>`<button type="button" class="b" data-k="${id}">${esc(k.n)}</button>`).join('');
+ $('fam').innerHTML=ks.map(([id,k])=>{const c=ALL.filter(p=>k.s[p.id]).length;return `<button data-k="${id}" class="${id===who?'on':''}"><b>${esc(k.n)}</b>حل ${num(c)} من ${num(ALL.length)}، والمتقن ${num(T.filter(t=>level(t,k)===3).length)} من ${num(T.length)}<i><u style="width:${c/ALL.length*100}%"></u></i></button>`}).join('');
+ const n=ALL.filter(p=>st.s[p.id]).length;$('score').textContent=`${st.n||''}: حليت ${num(n)} من ${num(ALL.length)}`;
+ $('dots').innerHTML=P.t.p.map((p,i)=>`<button data-i="${i}" class="s${st.s[p.id]||0} ${p===P?'on':''}" aria-label="تمرين ${num(i+1)}">${num(i+1)}</button>`).join('');
+ T.forEach((t,i)=>{const l=level(t),b=$('map').querySelector(`[data-t="${t.id}"]`);b.classList.toggle('on',t===P.t);b.querySelector('span').textContent=l===1?`${num(t.p.filter(p=>st.s[p.id]).length)} من ${num(t.p.length)}`:l?LV[l]:t.p.length===1?'تمرين واحد':t.p.length===2?'تمرينين':num(t.p.length)+' تمارين';
+  const r=$('list').children[i];r.querySelector('.st').textContent=LV[l];r.querySelector('.st').style.color=l===3?'light-dark(#123f88,#9cc4ff)':l===2?'light-dark(#8c1d0f,#ff9d8d)':'';r.querySelector('input').checked=(st.p[t.id]||0)>0});
+ const d=T.filter(t=>level(t)===3),w=T.filter(t=>level(t)===2);
+ $('sum').textContent=!n?`${st.n}: لسا ما في تمارين محلولة.`:`${st.n}: ${num(d.length)} من ${num(T.length)} موضوع متقن.`+(w.length?' بده تكرار: '+w.map(t=>t.n).join('، ')+'.':'')}
+if(typeof Chess==='undefined'){$('gate').hidden=true;$('side').hidden=false;$('q').textContent='الرقعة ما حمّلت. تأكد من الإنترنت وافتح الصفحة من جديد.'}
+else{
+ let was;try{was=sessionStorage.getItem('chess-who')}catch{}
+ if(kids[was])enter(was);else{$('board').inert=true;load(ALL[0])}
+ const local=()=>{$('save').textContent='التقدم محفوظ على هالجهاز.'};
+ (async()=>{try{db=await window.claude?.use?.('db');if(!db)return local();
+  db.collection('progress').onSnapshot(q=>{if(q.metadata?.fromCache)return;const r=st.r,seen={};ready=true;
+   for(const d of q.docs){const v=d.data();absorb(d.id,v);if(kids[d.id])seen[d.id]=JSON.stringify(merge(blank(),v))}
+   keep();if(who&&st.r!==r)load(ALL[0]);else status();
+   for(const id in kids)if(seen[id]!==JSON.stringify(merge(blank(),kids[id])))push(id)},local)
+ }catch{local()}})()}
+}
+</script>
+</body>
+</html>
